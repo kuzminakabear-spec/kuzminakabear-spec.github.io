@@ -9,7 +9,7 @@
     />
     <link rel="icon" type="image/png" href="/img/icons/avatar/icon.png" />
     <title>Сергей Кузьмин — графический дизайнер</title>
-    <style>#boot-screen{z-index:9999;background:#000;justify-content:center;align-items:center;animation:.6s 2.7s forwards bootFade;display:flex;position:fixed;inset:0}#boot-screen img{-o-object-fit:cover;object-fit:cover;-o-object-position:center;object-position:center;will-change:transform, opacity;width:100%;height:100%;animation:2.8s forwards helloBoot;position:absolute;inset:0}@keyframes helloBoot{0%{opacity:0;transform:scale(.96)}18%{opacity:1;transform:scale(.98)}70%{opacity:1;transform:scale(1.05)}to{opacity:0;transform:scale(1.08)}}@keyframes bootFade{to{opacity:0;visibility:hidden}}body.boot-lock{overflow:hidden}</style>
+    <style>#boot-screen{z-index:9999;background:#000;animation:.9s 3.1s forwards bootFade;position:fixed;inset:0}#boot-screen .boot-bg{-o-object-fit:cover;object-fit:cover;width:100%;height:100%;position:absolute;inset:0}#boot-screen .boot-word{width:46vmin;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}@keyframes bootFade{to{opacity:0;visibility:hidden}}body.boot-lock{overflow:hidden}</style>
     <script type="module" crossorigin src="/assets/index-DvSnAIW7.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CbMU0BZy.css">
   </head>
@@ -20,14 +20,14 @@
         document.body.classList.add('boot-lock');
         document.body.insertAdjacentHTML(
           'afterbegin',
-          '<div id="boot-screen" aria-hidden="true"><img src="/img/boot/hello.webp" srcset="/img/boot/hello@2x.webp 2x" alt="" /></div>'
+          '<div id="boot-screen" aria-hidden="true"><img class="boot-bg" src="/img/boot/hello-bg.svg" alt="" /><img class="boot-word" src="/img/boot/hello-word.svg" alt="hello" /></div>'
         );
         setTimeout(function () {
           var el = document.getElementById('boot-screen');
           if (el) el.remove();
           document.body.classList.remove('boot-lock');
           sessionStorage.setItem('bootShown', '1');
-        }, 3400);
+        }, 4100);
       })();
     </script>
     <div id="root"></div>
